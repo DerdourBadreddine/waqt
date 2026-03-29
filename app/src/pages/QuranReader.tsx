@@ -69,7 +69,9 @@ export default function QuranReader() {
                   >
                     <div className="font-bold text-sm">{surah.englishName}</div>
                     <div className="text-xs opacity-70">{surah.arabicName}</div>
-                    <div className="text-xs opacity-60">{surah.numberOfAyahs} ayahs</div>
+                    <div className="text-xs opacity-60">
+                      {surah.numberOfAyahs} ayahs
+                    </div>
                   </button>
                 ))}
               </div>
@@ -95,7 +97,8 @@ export default function QuranReader() {
                       {selectedSurah.arabicName}
                     </p>
                     <p className="text-sm text-on-surface-variant">
-                      {selectedSurah.numberOfAyahs} verses • {selectedSurah.revelationType}
+                      {selectedSurah.numberOfAyahs} verses •{" "}
+                      {selectedSurah.revelationType}
                     </p>
                   </div>
                 </div>
@@ -107,7 +110,9 @@ export default function QuranReader() {
                   <div className="flex items-center justify-center py-12">
                     <div className="text-center">
                       <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-4"></div>
-                      <p className="text-on-surface-variant">Loading verses...</p>
+                      <p className="text-on-surface-variant">
+                        Loading verses...
+                      </p>
                     </div>
                   </div>
                 ) : (
@@ -128,13 +133,12 @@ export default function QuranReader() {
                           </p>
                         </div>
                         <div className="text-on-surface-variant text-base">
-                          {verse.translations?.en || "Translation not available"}
+                          {verse.translations?.en ||
+                            "Translation not available"}
                         </div>
                         <div className="text-sm text-on-surface-variant/70 italic mt-2">
                           {verse.translations?.fr && (
-                            <>
-                              الترجمة الفرنسية: {verse.translations.fr}
-                            </>
+                            <>الترجمة الفرنسية: {verse.translations.fr}</>
                           )}
                         </div>
                         <p className="text-xs text-on-surface-variant mt-2">
@@ -156,7 +160,8 @@ export default function QuranReader() {
                   <span className="material-symbols-outlined">share</span> Share
                 </Button>
                 <Button variant="tertiary">
-                  <span className="material-symbols-outlined">search</span> Search
+                  <span className="material-symbols-outlined">search</span>{" "}
+                  Search
                 </Button>
               </div>
             </>

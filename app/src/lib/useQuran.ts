@@ -3,7 +3,7 @@
  * Fetches surahs and verses from api.quran.com
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 
 export interface Surah {
   number: number;
@@ -12,7 +12,7 @@ export interface Surah {
   englishName: string;
   englishNameTranslation: string;
   numberOfAyahs: number;
-  revelationType: 'Meccan' | 'Medinan';
+  revelationType: "Meccan" | "Medinan";
 }
 
 export interface Verse {
@@ -39,7 +39,7 @@ export interface QuranData {
   error: string | null;
 }
 
-const API_BASE = 'https://api.quran.com/api/v4';
+const API_BASE = "https://api.quran.com/api/v4";
 
 export function useQuran() {
   const [surahs, setSurahs] = useState<Surah[] | null>(null);
@@ -54,7 +54,7 @@ export function useQuran() {
         setError(null);
 
         const response = await fetch(`${API_BASE}/chapters`);
-        if (!response.ok) throw new Error('Failed to fetch surahs');
+        if (!response.ok) throw new Error("Failed to fetch surahs");
 
         const data = await response.json();
         const formattedSurahs: Surah[] = data.chapters.map(
@@ -63,16 +63,17 @@ export function useQuran() {
             name: ch.name,
             arabicName: ch.name_arabic,
             englishName: ch.name_simple,
-            englishNameTranslation: ch.name_complex.split(' - ')[1] || '',
+            englishNameTranslation: ch.name_complex.split(" - ")[1] || "",
             numberOfAyahs: ch.ayahs_count,
-            revelationType: ch.revelation_type === 'Meccan' ? 'Meccan' : 'Medinan',
-          })
+            revelationType:
+              ch.revelation_type === "Meccan" ? "Meccan" : "Medinan",
+          }),
         );
 
         setSurahs(formattedSurahs);
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to fetch surahs');
-        console.error('Quran API error:', err);
+        setError(err instanceof Error ? err.message : "Failed to fetch surahs");
+        console.error("Quran API error:", err);
       } finally {
         setLoading(false);
       }
@@ -85,30 +86,34 @@ export function useQuran() {
   const fetchVerses = async (surahNumber: number): Promise<Verse[]> => {
     try {
       const response = await fetch(
-        `${API_BASE}/chapters/${surahNumber}/verses?language=en&words=true&translation=20,21`
+        `${API_BASE}/chapters/${surahNumber}/verses?language=en&words=true&translation=20,21`,
       );
-      if (!response.ok) throw new Error('Failed to fetch verses');
+      if (!response.ok) throw new Error("Failed to fetch verses");
 
       const data = await response.json();
-      const verses: Verse[] = data.verses.map((v: any): Verse => ({
-        number: v.number,
-        numberInSurah: v.number_in_surah,
-        juz: v.juz,
-        manzil: v.manzil,
-        page: v.page,
-        ruku: v.ruku,
-        hizbQuarter: v.hizb_quarter,
-        sajdah: v.sajdah || false,
-        text: v.text_arabic,
-        translations: {
-          en: v.translations?.find((t: any) => t.language_name === 'english')?.text,
-          fr: v.translations?.find((t: any) => t.language_name === 'french')?.text,
-        },
-      }));
+      const verses: Verse[] = data.verses.map(
+        (v: any): Verse => ({
+          number: v.number,
+          numberInSurah: v.number_in_surah,
+          juz: v.juz,
+          manzil: v.manzil,
+          page: v.page,
+          ruku: v.ruku,
+          hizbQuarter: v.hizb_quarter,
+          sajdah: v.sajdah || false,
+          text: v.text_arabic,
+          translations: {
+            en: v.translations?.find((t: any) => t.language_name === "english")
+              ?.text,
+            fr: v.translations?.find((t: any) => t.language_name === "french")
+              ?.text,
+          },
+        }),
+      );
 
       return verses;
     } catch (err) {
-      console.error('Error fetching verses:', err);
+      console.error("Error fetching verses:", err);
       throw err;
     }
   };
@@ -126,7 +131,7 @@ export function useQuran() {
       (s) =>
         s.englishName.toLowerCase().includes(q) ||
         s.name.toLowerCase().includes(q) ||
-        s.arabicName.includes(query)
+        s.arabicName.includes(query),
     );
   };
 

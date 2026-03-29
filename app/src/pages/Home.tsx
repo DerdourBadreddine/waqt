@@ -16,7 +16,7 @@ export default function Home() {
 
   const { prayerTimes, loading, error } = usePrayerTimes(
     selectedWilaya || "Blida",
-    (prayerMethod as any) || "ALGERIA"
+    (prayerMethod as any) || "ALGERIA",
   );
 
   // Calculate next prayer and countdown
@@ -119,7 +119,9 @@ export default function Home() {
 
               {/* Countdown */}
               <div className="flex items-baseline gap-3">
-                <p className="text-2xl text-on-surface-variant font-light">In</p>
+                <p className="text-2xl text-on-surface-variant font-light">
+                  In
+                </p>
                 <Countdown
                   hours={countdown.hours}
                   minutes={countdown.minutes}
@@ -157,7 +159,8 @@ export default function Home() {
                   Daily Prayer Times
                 </h3>
                 <p className="text-on-surface-variant text-sm">
-                  {selectedWilaya} • {new Date().toLocaleDateString("en-US", {
+                  {selectedWilaya} •{" "}
+                  {new Date().toLocaleDateString("en-US", {
                     weekday: "long",
                     year: "numeric",
                     month: "long",
@@ -261,10 +264,14 @@ export default function Home() {
                 className="flex items-center gap-4 w-full p-5 bg-surface-container-high rounded-2xl hover:bg-primary-fixed transition-all group"
               >
                 <div className="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                  <span className="material-symbols-outlined">local_dining</span>
+                  <span className="material-symbols-outlined">
+                    local_dining
+                  </span>
                 </div>
                 <div className="text-left">
-                  <p className="font-bold text-on-surface text-sm">Ramadan Mode</p>
+                  <p className="font-bold text-on-surface text-sm">
+                    Ramadan Mode
+                  </p>
                   <p className="text-xs text-on-surface-variant font-medium">
                     Iftar: {prayerTimes.maghrib.time}
                   </p>
@@ -276,7 +283,9 @@ export default function Home() {
                 className="flex items-center gap-4 w-full p-5 bg-surface-container-high rounded-2xl hover:bg-primary-fixed transition-all group"
               >
                 <div className="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                  <span className="material-symbols-outlined">calendar_month</span>
+                  <span className="material-symbols-outlined">
+                    calendar_month
+                  </span>
                 </div>
                 <div className="text-left">
                   <p className="font-bold text-on-surface text-sm">
@@ -317,9 +326,7 @@ export default function Home() {
                     menu_book
                   </span>
                 </div>
-                <p className="text-on-surface-variant">
-                  Read the Holy Quran
-                </p>
+                <p className="text-on-surface-variant">Read the Holy Quran</p>
                 <p className="text-sm text-tertiary mt-4 font-medium">
                   All 114 Surahs with translations
                 </p>
@@ -336,7 +343,9 @@ export default function Home() {
                     spa
                   </span>
                 </div>
-                <p className="text-on-surface-variant">Your daily remembrance</p>
+                <p className="text-on-surface-variant">
+                  Your daily remembrance
+                </p>
                 <p className="text-sm text-secondary mt-4 font-medium">
                   {dhikrHistory.length} today
                 </p>
