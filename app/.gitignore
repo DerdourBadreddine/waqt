@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+.DS_Store
+*.log
+*.swp
+*.swo
+.vscode/settings.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+desing/
+/design
