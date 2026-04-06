@@ -28,7 +28,6 @@ export default function Navigation({ open, onClose }: NavigationProps) {
 
   return (
     <>
-      {/* Mobile overlay */}
       {open && (
         <div
           className="fixed inset-0 bg-black/50 z-40 md:hidden"
@@ -36,21 +35,21 @@ export default function Navigation({ open, onClose }: NavigationProps) {
         />
       )}
 
-      {/* Sidebar */}
       <nav
-        className={`fixed left-0 top-20 h-[calc(100vh-80px)] w-64 bg-surface-container-low border-r border-outline-variant/20 transform transition-transform duration-300 z-50 md:translate-x-0 ${
+        className={`fixed left-3 top-24 z-50 h-[calc(100vh-7.5rem)] w-64 rounded-3xl border border-outline-variant/20 bg-surface-container-low/90 p-3 backdrop-blur-xl transition-transform duration-300 md:left-6 md:block md:translate-x-0 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="p-6 space-y-6">
-          {/* Logo in sidebar for mobile only */}
-          <div className="md:hidden mb-8">
-            <h2 className="text-2xl font-headline font-bold text-primary">
+        <div className="flex h-full flex-col">
+          <div className="mb-6 px-3">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-on-surface-variant">
+              Navigation
+            </p>
+            <h2 className="font-headline text-2xl font-bold text-primary">
               Waqt
             </h2>
           </div>
 
-          {/* Navigation items */}
           <div className="space-y-1">
             {navItems.map((item) => {
               const isActive = location.pathname === item.path;
@@ -58,35 +57,64 @@ export default function Navigation({ open, onClose }: NavigationProps) {
                 <button
                   key={item.path}
                   onClick={() => handleNavClick(item.path)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
+                  className={`w-full rounded-2xl px-4 py-3 text-left transition-colors ${
                     isActive
-                      ? "bg-primary text-on-primary"
+                      ? "sacred-gradient text-on-primary"
                       : "text-on-surface hover:bg-surface-container"
                   }`}
                 >
-                  <span className="material-symbols-outlined text-5">
-                    {item.icon}
+                  <span className="flex items-center gap-3">
+                    <span className="material-symbols-outlined text-[20px]">
+                      {item.icon}
+                    </span>
+                    <span className="text-sm font-semibold tracking-wide">
+                      {item.label}
+                    </span>
                   </span>
-                  <span className="text-sm font-medium">{item.label}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Theme toggle */}
-          <div className="border-t border-outline-variant/20 pt-4 mt-4">
+          <div className="mt-auto border-t border-outline-variant/20 pt-4">
             <button
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface hover:bg-surface-container transition-colors"
+              className="flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-on-surface transition-colors hover:bg-surface-container"
             >
               <span className="material-symbols-outlined">
                 {theme === "light" ? "light_mode" : "dark_mode"}
               </span>
-              <span className="text-sm font-medium">
+              <span className="text-sm font-semibold">
                 {theme === "light" ? "Dark Mode" : "Light Mode"}
               </span>
             </button>
           </div>
+        </div>
+      </nav>
+
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-outline-variant/20 bg-surface/85 px-2 pb-3 pt-2 backdrop-blur-xl md:hidden">
+        <div className="mx-auto flex max-w-md items-center justify-between gap-1">
+          {navItems.slice(0, 5).map((item) => {
+            const isActive = location.pathname === item.path;
+            return (
+              <button
+                key={item.path}
+                onClick={() => handleNavClick(item.path)}
+                className={`flex min-w-[62px] flex-col items-center rounded-2xl px-2 py-2 text-[11px] font-semibold ${
+                  isActive
+                    ? "bg-primary-fixed text-primary"
+                    : "text-on-surface-variant"
+                }`}
+              >
+                <span
+                  className={`material-symbols-outlined text-[20px] ${isActive ? "fill" : ""}`}
+                >
+                  {item.icon}
+                </span>
+                {item.label.split(" ")[0]}
+              </button>
+            );
+          })}
         </div>
       </nav>
     </>

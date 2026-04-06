@@ -19,6 +19,8 @@ export default {
           800: "#0a3a27",
           900: "#051d15",
         },
+        "primary-fixed": "#b1f0ce",
+        "primary-fixed-dim": "#95d4b3",
         "on-primary": "#ffffff",
         "primary-container": "#2d6a4f",
         "on-primary-container": "#a8e7c5",
@@ -51,6 +53,8 @@ export default {
           800: "#503c00",
           900: "#2d2300",
         },
+        "tertiary-fixed": "#ffe088",
+        "tertiary-fixed-dim": "#e9c349",
         "on-tertiary": "#ffffff",
 
         background: "#fff8f3",
@@ -75,8 +79,8 @@ export default {
       },
       fontFamily: {
         headline: ["Noto Serif", "serif"],
-        body: ["Plus Jakarta Sans", "sans-serif"],
-        label: ["Plus Jakarta Sans", "sans-serif"],
+        body: ["Manrope", "sans-serif"],
+        label: ["Manrope", "sans-serif"],
       },
       borderRadius: {
         DEFAULT: "0.25rem",

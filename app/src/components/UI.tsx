@@ -7,9 +7,9 @@ interface CardProps {
 export function Card({ children, className = "", hover = false }: CardProps) {
   return (
     <div
-      className={`rounded-2xl bg-surface-container-low border border-outline-variant/10 p-6 ${
+      className={`rounded-[2rem] bg-surface-container-low/85 p-6 md:p-7 ${
         hover
-          ? "hover:bg-surface-container transition-colors cursor-default"
+          ? "cursor-default transition-colors hover:bg-surface-container"
           : ""
       } ${className}`}
     >
@@ -38,36 +38,34 @@ export function PrayerCard({
   return (
     <Card
       className={`flex items-center justify-between ${
-        active ? "bg-primary-container/10 border-l-4 border-secondary" : ""
+        active ? "bg-primary-fixed/70" : ""
       }`}
       hover
     >
       <div className="flex items-center gap-4 md:gap-6">
         <span
           className={`material-symbols-outlined text-2xl ${
-            active ? "text-secondary" : "text-outline-variant"
+            active ? "text-primary" : "text-outline-variant"
           }`}
           style={active ? { fontVariationSettings: "'FILL' 1" } : {}}
         >
           {icon}
         </span>
         <div>
-          <p
-            className={`text-lg font-bold ${active ? "text-on-surface" : "text-on-surface"}`}
-          >
+          <p className="text-lg font-bold text-on-surface">
             {name}{" "}
-            <span className="font-noto-serif font-normal text-on-surface-variant opacity-60">
+            <span className="font-headline font-normal text-on-surface-variant opacity-70">
               ({arabicName})
             </span>
           </p>
-          <p className="text-xs text-outline-variant font-label uppercase">
+          <p className="font-label text-xs uppercase tracking-widest text-outline-variant">
             {englishName}
           </p>
         </div>
       </div>
       <div className="text-right">
         <span
-          className={`text-2xl font-headline ${active ? "text-secondary" : "text-on-surface"}`}
+          className={`font-headline text-2xl ${active ? "text-primary" : "text-on-surface"}`}
         >
           {time}
         </span>
@@ -89,15 +87,15 @@ export function Button({
   ...props
 }: ButtonProps) {
   const baseClasses =
-    "font-medium rounded-lg transition-colors active:scale-95";
+    "rounded-2xl font-semibold tracking-wide transition-colors active:scale-95";
   const sizeClasses = {
-    sm: "px-3 py-2 text-sm",
-    md: "px-4 py-2.5 text-base",
-    lg: "px-6 py-3 text-lg",
+    sm: "px-4 py-2 text-sm",
+    md: "px-5 py-2.5 text-base",
+    lg: "px-7 py-3 text-lg",
   };
   const variantClasses = {
-    primary: "bg-primary text-on-primary hover:bg-primary-container",
-    secondary: "bg-secondary text-on-secondary hover:bg-secondary-container",
+    primary: "sacred-gradient text-on-primary hover:brightness-105",
+    secondary: "bg-secondary text-on-secondary hover:bg-secondary/90",
     tertiary:
       "bg-surface-container text-on-surface hover:bg-surface-container-high",
   };
@@ -128,7 +126,7 @@ export function Countdown({
   return (
     <div className="text-center">
       {label && (
-        <p className="text-sm font-label text-outline-variant uppercase tracking-tighter mb-2">
+        <p className="mb-2 font-label text-sm uppercase tracking-widest text-outline-variant">
           {label}
         </p>
       )}

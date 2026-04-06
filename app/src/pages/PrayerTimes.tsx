@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useAppStore } from "@/store/appStore";
-import { Card, Button } from "@/components/UI";
+import { Card } from "@/components/UI";
 import { usePrayerTimes } from "@/lib/usePrayerTimes";
 
 type TimeView = "daily" | "weekly" | "monthly";
