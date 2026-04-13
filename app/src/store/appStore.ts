@@ -20,11 +20,20 @@ interface AppState {
   prayerMethod: string;
   dhikrHistory: DhikrRecord[];
 
+  // Accessibility
+  largeText: boolean;
+  highContrast: boolean;
+  reduceAnimations: boolean;
+
   setTheme: (theme: Theme) => void;
   setLanguage: (language: Language) => void;
   setSelectedWilaya: (wilaya: string) => void;
   setNotificationsEnabled: (enabled: boolean) => void;
   setPrayerMethod: (method: string) => void;
+  setLargeText: (value: boolean) => void;
+  setHighContrast: (value: boolean) => void;
+  setReduceAnimations: (value: boolean) => void;
+  resetToDefaults: () => void;
 
   addDhikrRecord: (record: Omit<DhikrRecord, "id">) => void;
   clearDhikrHistory: () => void;
@@ -40,6 +49,9 @@ export const useAppStore = create<AppState>()(
       notificationsEnabled: true,
       prayerMethod: "ALGERIA",
       dhikrHistory: [],
+      largeText: false,
+      highContrast: false,
+      reduceAnimations: false,
 
       setTheme: (theme) => set({ theme }),
       setLanguage: (language) => set({ language }),
@@ -47,6 +59,19 @@ export const useAppStore = create<AppState>()(
       setNotificationsEnabled: (enabled) =>
         set({ notificationsEnabled: enabled }),
       setPrayerMethod: (method) => set({ prayerMethod: method }),
+      setLargeText: (value) => set({ largeText: value }),
+      setHighContrast: (value) => set({ highContrast: value }),
+      setReduceAnimations: (value) => set({ reduceAnimations: value }),
+      resetToDefaults: () =>
+        set({
+          theme: "light",
+          language: "fr",
+          notificationsEnabled: true,
+          prayerMethod: "ALGERIA",
+          largeText: false,
+          highContrast: false,
+          reduceAnimations: false,
+        }),
 
       addDhikrRecord: (record) =>
         set((state) => ({

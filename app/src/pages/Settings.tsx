@@ -13,6 +13,13 @@ export default function Settings() {
     setNotificationsEnabled,
     prayerMethod,
     setPrayerMethod,
+    largeText,
+    setLargeText,
+    highContrast,
+    setHighContrast,
+    reduceAnimations,
+    setReduceAnimations,
+    resetToDefaults,
   } = useAppStore();
 
   const [saved, setSaved] = useState(false);
@@ -195,24 +202,29 @@ export default function Settings() {
           <div className="space-y-4">
             <h3 className="font-bold text-on-surface mb-2">Accessibility</h3>
 
-            <label className="flex items-center gap-3">
+            <label className="flex items-center gap-3 cursor-pointer">
               <input
                 type="checkbox"
+                checked={largeText}
+                onChange={(e) => setLargeText(e.target.checked)}
                 className="w-4 h-4 rounded border-2 border-primary accent-primary"
               />
               <span className="text-sm text-on-surface">Large text</span>
             </label>
-            <label className="flex items-center gap-3">
+            <label className="flex items-center gap-3 cursor-pointer">
               <input
                 type="checkbox"
-                defaultChecked
+                checked={highContrast}
+                onChange={(e) => setHighContrast(e.target.checked)}
                 className="w-4 h-4 rounded border-2 border-primary accent-primary"
               />
               <span className="text-sm text-on-surface">High contrast</span>
             </label>
-            <label className="flex items-center gap-3">
+            <label className="flex items-center gap-3 cursor-pointer">
               <input
                 type="checkbox"
+                checked={reduceAnimations}
+                onChange={(e) => setReduceAnimations(e.target.checked)}
                 className="w-4 h-4 rounded border-2 border-primary accent-primary"
               />
               <span className="text-sm text-on-surface">Reduce animations</span>
@@ -251,7 +263,7 @@ export default function Settings() {
         >
           {saved ? "Saved ✓" : "Save Settings"}
         </Button>
-        <Button variant="tertiary" size="lg" className="flex-1">
+        <Button variant="tertiary" size="lg" className="flex-1" onClick={resetToDefaults}>
           Reset to Defaults
         </Button>
       </div>

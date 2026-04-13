@@ -85,28 +85,28 @@ export function useQuran() {
   // Fetch verses for a specific surah
   const fetchVerses = async (surahNumber: number): Promise<Verse[]> => {
     try {
+      // translations=131 (Saheeh International EN), 136 (Hamidullah FR)
+      // fields=text_uthmani requests the Arabic Uthmani script at the verse level
       const response = await fetch(
-        `${API_BASE}/chapters/${surahNumber}/verses?language=en&words=true&translation=20,21`,
+        `${API_BASE}/chapters/${surahNumber}/verses?fields=text_uthmani&translations=131,136`,
       );
       if (!response.ok) throw new Error("Failed to fetch verses");
 
       const data = await response.json();
       const verses: Verse[] = data.verses.map(
         (v: any): Verse => ({
-          number: v.number,
-          numberInSurah: v.number_in_surah,
-          juz: v.juz,
-          manzil: v.manzil,
-          page: v.page,
-          ruku: v.ruku,
-          hizbQuarter: v.hizb_quarter,
-          sajdah: v.sajdah || false,
-          text: v.text_arabic,
+          number: v.id ?? v.number,
+          numberInSurah: v.verse_number ?? v.number_in_surah,
+          juz: v.juz_number ?? v.juz,
+          manzil: v.manzil_number ?? v.manzil,
+          page: v.page_number ?? v.page,
+          ruku: v.ruku_number ?? v.ruku,
+          hizbQuarter: v.rub_el_hizb_number ?? v.hizb_quarter,
+          sajdah: v.sajdah_number != null,
+          text: v.text_uthmani || v.text_arabic || v.text || "",
           translations: {
-            en: v.translations?.find((t: any) => t.language_name === "english")
-              ?.text,
-            fr: v.translations?.find((t: any) => t.language_name === "french")
-              ?.text,
+            en: v.translations?.[0]?.text,
+            fr: v.translations?.[1]?.text,
           },
         }),
       );

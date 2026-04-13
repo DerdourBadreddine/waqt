@@ -13,16 +13,18 @@ import Settings from "@/pages/Settings";
 import WilayaSelector from "@/pages/WilayaSelector";
 
 function App() {
-  const { theme } = useAppStore();
+  const { theme, language, largeText, highContrast, reduceAnimations } = useAppStore();
 
-  // Apply theme to document
+  // Apply theme, language direction, and accessibility classes to the root element
   useEffect(() => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [theme]);
+    const html = document.documentElement;
+    html.classList.toggle("dark", theme === "dark");
+    html.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
+    html.setAttribute("lang", language);
+    html.classList.toggle("text-lg", largeText);
+    html.classList.toggle("contrast-more", highContrast);
+    html.classList.toggle("motion-reduce", reduceAnimations);
+  }, [theme, language, largeText, highContrast, reduceAnimations]);
 
   return (
     <Router>

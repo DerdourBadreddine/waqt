@@ -117,7 +117,7 @@ export default function QuranReader() {
                   </div>
                 ) : (
                   <div className="space-y-6 text-lg leading-relaxed">
-                    {verses.slice(0, 5).map((verse) => (
+                    {verses.map((verse) => (
                       <div
                         key={verse.number}
                         onClick={() => setSelectedAyah(verse.numberInSurah)}
